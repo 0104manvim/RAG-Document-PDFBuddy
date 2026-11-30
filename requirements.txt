@@ -1,0 +1,23 @@
+
+streamlit
+
+# LangChain
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+
+# LLM Provider
+langchain-nvidia-ai-endpoints
+
+# Vector Database
+chromadb
+
+# Embedding Models
+fastembed
+
+# Document Loaders
+pypdf
+
+# Environment Variables
+python-dotenv
