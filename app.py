@@ -5,7 +5,7 @@ import tempfile
 import streamlit as st
 from dotenv import load_dotenv
 from langchain_community.document_loaders import PyPDFLoader, TextLoader
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma
 from langchain_community.embeddings import FastEmbedEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_nvidia_ai_endpoints import ChatNVIDIA
@@ -57,9 +57,14 @@ def get_embeddings():
     return FastEmbedEmbeddings(model_name="BAAI/bge-small-en-v1.5")
 
 
-@st.cache_resource(show_spinner="Connecting to LLM...")
+@st.cache_resource
 def get_llm():
-    return ChatNVIDIA(model="nvidia/nemotron-3.5-super-vl-120b-a12b")
+    api_key = st.secrets["NVIDIA_API_KEY"].strip()
+
+    return ChatNVIDIA(
+        model="nvidia/nemotron-3.5-super-vl-120b-a12b",
+        nvidia_api_key=api_key
+    )
 
 
 PROMPT = ChatPromptTemplate.from_messages(
