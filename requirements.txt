@@ -1,23 +1,11 @@
-
 streamlit
-
-# LangChain
-langchain
+python-dotenv
 langchain-core
 langchain-community
-langchain-text-splitters
-
-# LLM Provider
-langchain-nvidia-ai-endpoints
-
-# Vector Database
 langchain-chroma
-
-# Embedding Models
-fastembed
-
-# Document Loaders
+langchain-text-splitters
+langchain-nvidia-ai-endpoints
+chromadb
 pypdf
-
-# Environment Variables
-python-dotenv
+pymupdf
+fastembed
