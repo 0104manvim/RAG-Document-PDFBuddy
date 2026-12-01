@@ -54,7 +54,12 @@ div.stButton > button {border-radius: 12px; font-weight: 600;}
 # ---------- cached resources ----------
 @st.cache_resource(show_spinner="Loading embedding model...")
 def get_embeddings():
-    return FastEmbedEmbeddings(model_name="BAAI/bge-small-en-v1.5")
+    print("LOADING FASTEMBED...", flush=True)
+    model = FastEmbedEmbeddings(
+        model_name="BAAI/bge-small-en-v1.5"
+    )
+    print("FASTEMBED LOADED!", flush=True)
+    return model
 
 
 @st.cache_resource
@@ -125,9 +130,15 @@ def build_vectorstore(uploaded_files, chunk_size, chunk_overlap):
 
     if not all_chunks:
         return None, collection, 0, 0, "No text found (scanned/image PDF?). Try a text-based PDF."
+    if existing == 0:
+       for i in range(0, len(all_chunks), 16):
+        batch = all_chunks[i:i + 16]
+        vs.add_documents(batch)
 
-    if existing == 0:  # skip re-embedding if already indexed
-        vs.add_documents(all_chunks)
+        print(
+            f"Processed {min(i+16, len(all_chunks))}/{len(all_chunks)} chunks",
+            flush=True
+        )
     return vs, collection, n_pages, len(all_chunks), None
 
 
